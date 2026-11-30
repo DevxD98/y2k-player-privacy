@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y2K Player privacy policy</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fbfaf6; --fg:#1b1a1f; --mute:#5d5b57; --line:#e3dfd3; --amber:#b87d00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0d; --fg:#f2eee7; --mute:#a9a59c; --line:#2a2a2e; --amber:#ffc857; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 4px; letter-spacing:-0.02em; }
+  h2 { font-size:1.15rem; margin:2.2em 0 .4em; padding-top:1.2em; border-top:1px solid var(--line); }
+  p, li { color:var(--fg); }
+  .meta { color:var(--mute); margin:0 0 1.5em; }
+  ul { padding-left:1.2em; }
+  li { margin:.3em 0; }
+  a { color:var(--amber); }
+  .box { border-left:3px solid var(--amber); padding:.2em 0 .2em 1em; margin:1.4em 0; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:.55em .6em .55em 0; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Y2K Player privacy policy</h1>
+<p class="meta">Last updated 30 November 2026 · App: Y2K Player (<code>app.y2kplayer</code>) · Developer: xynteq</p>
+
+<div class="box"><p>Y2K Player plays the music already on your phone. It has no account, no ads and no analytics, and it does not send your music, your library or your listening anywhere. The only time it contacts the internet is to look up song lyrics and to load cover art, both explained below.</p></div>
+
+<h2>What the app reads on your phone</h2>
+<ul>
+  <li><strong>Your music files and their tags</strong> (title, artist, album, length, cover art, embedded lyrics), through Android's "Music and audio" permission. This is used to build your collection, shelf spines, mixes and search. It stays on your phone.</li>
+  <li><strong>Notification access (optional).</strong> If you turn it on, the app reads the "now playing" media notification of other music apps (for example the track name, artist, cover and play controls) so it can show and control what they are playing. It reads only media notifications, uses them on the device and does not store or send them. You can turn this off at any time in Android settings.</li>
+  <li><strong>Draw over other apps (optional).</strong> Used only to show the floating player skin when you switch it on. The app does not read what is on screen.</li>
+  <li><strong>Notifications.</strong> Used to show the playback controls while music plays.</li>
+</ul>
+
+<h2>What leaves your phone</h2>
+<table>
+  <tr><th>When</th><th>What is sent</th><th>To whom</th></tr>
+  <tr>
+    <td>You open lyrics for a song that has none saved in its file, and "Find lyrics online" is on (Settings)</td>
+    <td>The song's title, artist, album name and length, in the request address</td>
+    <td><a href="https://lrclib.net">LRCLIB (lrclib.net)</a>, a community lyrics service. Its own policy applies to what it does with the request. Turn the setting off and nothing is sent.</td>
+  </tr>
+  <tr>
+    <td>Another music app shows a cover picture by web address and you have notification access on</td>
+    <td>A standard web request for that picture (your IP address, as with any web request). Only secure <code>https</code> addresses on public servers are used, nothing is stored.</td>
+    <td>The server that hosts the picture, chosen by the other app.</td>
+  </tr>
+</table>
+<p>Nothing else is sent. The app has no developer server.</p>
+
+<h2>What is stored on your phone</h2>
+<p>Your playlists, liked songs, settings, chosen skins and player options; and caches that make the app faster (spine and cassette pictures, saved lyrics, skin thumbnails). All of it stays in the app's private storage. Clearing the app's data in Android settings, or uninstalling the app, removes it. Android's backup may copy the app's settings and playlists to your Google account if you have device backup switched on; that is Android's feature, under your Google account's terms.</p>
+
+<h2>Skins you import</h2>
+<p>If you import a skin file, it is opened and run on your phone only. Skins can contain small scripts; they run inside the app, without access to your files or the internet.</p>
+
+<h2>Sharing, selling and children</h2>
+<p>I do not sell, rent or share personal data, and I collect none. The app is not directed to children under 13 and knowingly collects nothing from anyone.</p>
+
+<h2>Third-party code</h2>
+<p>The app includes open-source libraries (AndroidX, Media3, Rhino, Kotlin) and open-licensed fonts (Geist, Unbounded and others). Their licences are listed inside the app under Settings → Open-source licences. None of them send data from the app.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li>Turn off "Find lyrics online" in Settings, to stop all lyric requests.</li>
+  <li>Revoke music, notification or overlay access in Android settings at any time. The app still opens; the parts that need it simply stay empty.</li>
+  <li>Delete everything the app keeps by clearing its storage or uninstalling.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new date, and the app's Play Store listing will link to it.</p>
+
+<h2>Contact</h2>
+<p>Questions or requests: <a href="mailto:xynteqtechnologies@gmail.com">xynteqtechnologies@gmail.com</a></p>
+</main>
+</body>
+</html>
