@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Y2K Player privacy policy</title>
+<title>Stereo.exe privacy policy</title>
 <style>
   :root { color-scheme: light dark; --bg:#fbfaf6; --fg:#1b1a1f; --mute:#5d5b57; --line:#e3dfd3; --amber:#b87d00; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0d; --fg:#f2eee7; --mute:#a9a59c; --line:#2a2a2e; --amber:#ffc857; } }
@@ -24,10 +24,10 @@
 </head>
 <body>
 <main>
-<h1>Y2K Player privacy policy</h1>
-<p class="meta">Last updated 30 November 2026 · App: Y2K Player (<code>app.y2kplayer</code>) · Developer: xynteq</p>
+<h1>Stereo.exe privacy policy</h1>
+<p class="meta">Last updated 30 November 2026 · App: Stereo.exe, formerly Y2K Player (<code>app.y2kplayer</code>) · Developer: xynteq</p>
 
-<div class="box"><p>Y2K Player plays the music already on your phone. It has no account, no ads and no analytics, and it does not send your music, your library or your listening anywhere. The only time it contacts the internet is to look up song lyrics and to load cover art, both explained below.</p></div>
+<div class="box"><p>Stereo.exe plays the music already on your phone. It has no account, no ads and no analytics, and it does not send your music, your library or your listening anywhere. The only times it contacts the internet are to look up song lyrics, to load cover art, and, only if you switch it on, to look up artist photos. All three are explained below.</p></div>
 
 <h2>What the app reads on your phone</h2>
 <ul>
@@ -36,6 +36,11 @@
   <li><strong>Draw over other apps (optional).</strong> Used only to show the floating player skin when you switch it on. The app does not read what is on screen.</li>
   <li><strong>Notifications.</strong> Used to show the playback controls while music plays.</li>
 </ul>
+
+<h2>Listening history (Time Capsule)</h2>
+<p>Time Capsule keeps a history of what you listen to so it can show you statistics. <strong>Recording is off until you switch on "Record listening history"</strong> in Time Capsule. When it is on, the app saves on your phone, for each song you play in Stereo.exe and, if you have given notification access, in other music apps: the title, artist and album, the song's length, when you played it and for how long, which app played it, and the other app's own identifier for the song when that app publishes one (for example a Spotify track identifier).</p>
+<p>This history stays in the app's private storage, is excluded from Android's backup, and is never sent anywhere. You can delete it at any time: Time Capsule → Manage data → Delete Time Capsule history.</p>
+<p><strong>Importing Spotify history (optional).</strong> If you choose a Spotify "Extended streaming history" file that you requested from Spotify, the app reads it on your phone and keeps only song play records (song, artist, time and length). It does not keep account details, IP addresses or the file itself, and it does not upload anything. Imported history is removed by deleting the Time Capsule history.</p>
 
 <h2>What leaves your phone</h2>
 <table>
@@ -50,11 +55,19 @@
     <td>A standard web request for that picture (your IP address, as with any web request). Only secure <code>https</code> addresses on public servers are used, nothing is stored.</td>
     <td>The server that hosts the picture, chosen by the other app.</td>
   </tr>
+  <tr>
+    <td>You switch on "Load artist photos" (Settings → History), and an artist appears in your Time Capsule statistics</td>
+    <td>The artist's name, to look for a matching artist, then Wikidata item identifiers and an image file name to check the picture's licence and fetch it. Each request also carries a User-Agent with the app name, version and a link to this policy, and, as with any web request, your IP address. No song titles, listening times or other library details are sent.</td>
+    <td><a href="https://www.wikidata.org">Wikidata (wikidata.org)</a> and <a href="https://commons.wikimedia.org">Wikimedia Commons (commons.wikimedia.org)</a>; the picture itself is downloaded from Wikimedia's image servers (thumb.wikimedia.org or upload.wikimedia.org). Their own policies apply. This is off by default; turn it off and no lookups are made.</td>
+  </tr>
 </table>
 <p>Nothing else is sent. The app has no developer server.</p>
 
+<h2>Opening other music apps</h2>
+<p>When you tap a song in "Recently played" that you heard in another music app, Stereo.exe opens that app on your phone and asks it to play the song. For that it hands the app the song's title and artist (or its identifier, for Spotify) on your device. Nothing is sent by Stereo.exe over the internet for this; the other app's own policy applies to what it does next. You choose which app opens in Settings → Other music apps → Play recent songs in.</p>
+
 <h2>What is stored on your phone</h2>
-<p>Your playlists, liked songs, settings, chosen skins and player options; and caches that make the app faster (spine and cassette pictures, saved lyrics, skin thumbnails). All of it stays in the app's private storage. Clearing the app's data in Android settings, or uninstalling the app, removes it. Android's backup may copy the app's settings and playlists to your Google account if you have device backup switched on; that is Android's feature, under your Google account's terms.</p>
+<p>Your playlists, liked songs, settings, chosen skins and player options; and your Time Capsule listening history (see above); artist photos you have looked up, with each photo's credit and licence and a record of lookups that found nothing (photos are kept up to 180 days and misses up to 30 days before being looked up again); and caches that make the app faster (spine and cassette pictures, saved lyrics, skin thumbnails). All of it stays in the app's private storage. Clearing the app's data in Android settings, or uninstalling the app, removes it. Android's backup may copy the app's settings and playlists (not your listening history) to your Google account if you have device backup switched on; that is Android's feature, under your Google account's terms.</p>
 
 <h2>Skins you import</h2>
 <p>If you import a skin file, it is opened and run on your phone only. Skins can contain small scripts; they run inside the app, without access to your files or the internet.</p>
@@ -63,11 +76,13 @@
 <p>I do not sell, rent or share personal data, and I collect none. The app is not directed to children under 13 and knowingly collects nothing from anyone.</p>
 
 <h2>Third-party code</h2>
-<p>The app includes open-source libraries (AndroidX, Media3, Rhino, Kotlin) and open-licensed fonts (Geist, Unbounded and others). Their licences are listed inside the app under Settings → Open-source licences. None of them send data from the app.</p>
+<p>The app includes open-source libraries (AndroidX, Media3, Rhino, Kotlin) and open-licensed fonts (Geist, Unbounded, Archivo and others). Their licences are listed inside the app under Settings → Open-source licences. None of them send data from the app.</p>
 
 <h2>Your choices</h2>
 <ul>
   <li>Turn off "Find lyrics online" in Settings, to stop all lyric requests.</li>
+  <li>Leave "Load artist photos" off (the default), or turn it off, to stop all artist photo requests. Settings → History → Clear saved artist photos removes the photos already saved.</li>
+  <li>Leave "Record listening history" off, or turn it off, to stop recording, and delete what was recorded from Time Capsule → Manage data.</li>
   <li>Revoke music, notification or overlay access in Android settings at any time. The app still opens; the parts that need it simply stay empty.</li>
   <li>Delete everything the app keeps by clearing its storage or uninstalling.</li>
 </ul>
