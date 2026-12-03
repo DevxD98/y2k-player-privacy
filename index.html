@@ -25,22 +25,22 @@
 <body>
 <main>
 <h1>Stereo.exe privacy policy</h1>
-<p class="meta">Last updated 30 November 2026 · App: Stereo.exe, formerly Y2K Player (<code>app.y2kplayer</code>) · Developer: xynteq</p>
+<p class="meta">Last updated 3 December 2026 · App: Stereo.exe (<code>com.stereo.exe</code>) · Developer: xynteq</p>
 
-<div class="box"><p>Stereo.exe plays the music already on your phone. It has no account, no ads and no analytics, and it does not send your music, your library or your listening anywhere. The only times it contacts the internet are to look up song lyrics (when that setting is on), and to load cover art and artist photos, which are part of how the app looks and are always on. All of it is explained below.</p></div>
+<div class="box"><p>Stereo.exe plays the music on your phone. Time Capsule 2.0 keeps your listening archive on your phone. The app has no Stereo.exe account, developer server, ads or usage analytics. The table below explains internet requests for lyrics, artwork and the optional Spotify connection.</p></div>
 
 <h2>What the app reads on your phone</h2>
 <ul>
   <li><strong>Your music files and their tags</strong> (title, artist, album, length, cover art, embedded lyrics), through Android's "Music and audio" permission. This is used to build your collection, shelf spines, mixes and search. It stays on your phone.</li>
-  <li><strong>Notification access (optional).</strong> If you turn it on, the app reads the "now playing" media notification of other music apps (for example the track name, artist, cover and play controls) so it can show and control what they are playing. It reads only media notifications, uses them on the device and does not store or send them. You can turn this off at any time in Android settings.</li>
+  <li><strong>Notification access (optional).</strong> If you give access, the app reads media session details such as the track name, artist, cover and play controls to show and control what other music apps are playing. Only music apps are followed: video, social and browser apps (for example X, Instagram, Reddit or Chrome) are ignored and never recorded. If you enable listening recording, Time Capsule saves listening events and can keep a small copy of the cover. You can revoke notification access in Android settings.</li>
   <li><strong>Draw over other apps (optional).</strong> Used only to show the floating player skin when you switch it on. The app does not read what is on screen.</li>
   <li><strong>Notifications.</strong> Used to show the playback controls while music plays.</li>
 </ul>
 
-<h2>Listening history (Time Capsule)</h2>
-<p>Time Capsule keeps a history of what you listen to so it can show you statistics. <strong>Recording is off until you switch on "Record listening history"</strong> in Time Capsule. When it is on, the app saves on your phone, for each song you play in Stereo.exe and, if you have given notification access, in other music apps: the title, artist and album, the song's length, when you played it and for how long, which app played it, and the other app's own identifier for the song when that app publishes one (for example a Spotify track identifier). For songs that were recorded, it also keeps a small copy of the cover picture that app showed (or that Spotify supplied), so it can be drawn later; these pictures are only shown inside the app.</p>
-<p>This history and the saved cover pictures stay in the app's private storage, are excluded from Android's backup, and are never sent anywhere. You can delete them at any time: Time Capsule → Manage data → Delete Time Capsule history.</p>
-<p><strong>Importing Spotify history (optional).</strong> If you choose a Spotify "Extended streaming history" file that you requested from Spotify, the app reads it on your phone and keeps only song play records (song, artist, time and length). It does not keep account details, IP addresses or the file itself, and it does not upload anything. Imported history is removed by deleting the Time Capsule history.</p>
+<h2>Time Capsule 2.0</h2>
+<p>If you turn on recording, Time Capsule keeps listening events from this app and, with notification access, other music apps on this phone. You can also select Spotify listening history files, including Extended Streaming History, to import. Import and analysis happen on the phone. The app keeps the fields it uses for listening history, along with counts and import reports. It does not store account identifiers, IP addresses or raw user-agent strings from those files. An import can include private-session plays if you choose that option.</p>
+<p>Home’s “Rediscover” picks (for example a song you have not played in a while) are worked out on your phone from this archive and saved there for the day; nothing about them is sent anywhere.</p>
+<p>The Time Capsule database also stores your era notes and names, cluster names, saved items such as mixtapes, and metadata corrections. The database and saved listening artwork use private storage outside Android backup.</p>
 
 <h2>What leaves your phone</h2>
 <table>
@@ -51,43 +51,51 @@
     <td><a href="https://lrclib.net">LRCLIB (lrclib.net)</a>, a community lyrics service. Its own policy applies to what it does with the request. Turn the setting off and nothing is sent.</td>
   </tr>
   <tr>
-    <td>Another music app shows a cover picture by web address and you have notification access on</td>
-    <td>A standard web request for that picture (your IP address, as with any web request). Only secure <code>https</code> addresses on public servers are used, nothing is stored.</td>
+    <td>A Spotify song or album is shown (Home, Recently played, Rediscover or Time Capsule) or prepared in the background, it has no saved cover, and "Look up covers and artist photos online" is on</td>
+    <td>The Spotify track ID. The app then requests the image Spotify returns. No account or listening record is sent.</td>
+    <td>Spotify's public oEmbed service and image servers.</td>
+  </tr>
+  <tr>
+    <td>An artist is shown in Time Capsule, or prepared in the background, with no saved photo, and "Look up covers and artist photos online" is on</td>
+    <td>The artist name, followed by requests for public item and image identifiers. No account or listening record is sent.</td>
+    <td>Wikidata and Wikimedia Commons, followed by Deezer if Wikimedia has no photo.</td>
+  </tr>
+  <tr>
+    <td>An album or song is shown (Home, song lists, Rediscover or Time Capsule) or prepared in the background, it has no cover of its own, and "Look up covers and artist photos online" is on. For downloaded files with untidy names, the artist and title are first tidied on the phone (for example removing “Official Video”)</td>
+    <td>The artist name and the album or song title, followed by a request for the matching image.</td>
+    <td>Apple’s iTunes Search and image servers.</td>
+  </tr>
+  <tr>
+    <td>Another music app supplies a web address for a cover, notification access is on, and online artwork lookup is on</td>
+    <td>A standard HTTPS request for the image address supplied by that app.</td>
     <td>The server that hosts the picture, chosen by the other app.</td>
   </tr>
   <tr>
-    <td>An artist appears in your Time Capsule statistics (artist photos are always on and cannot be switched off)</td>
-    <td>The artist's name, to look for a matching artist, then Wikidata item identifiers and an image file name to check the picture's licence and fetch it. Each request also carries a User-Agent with the app name, version and a link to this policy, and, as with any web request, your IP address. No song titles, listening times or other library details are sent.</td>
-    <td><a href="https://www.wikidata.org">Wikidata (wikidata.org)</a> and <a href="https://commons.wikimedia.org">Wikimedia Commons (commons.wikimedia.org)</a>; the picture itself is downloaded from Wikimedia's image servers (thumb.wikimedia.org or upload.wikimedia.org). Their own policies apply.</td>
-  </tr>
-  <tr>
-    <td>A song you played in Spotify has no saved cover yet and appears in Recently played or Time Capsule (cover lookups are always on)</td>
-    <td>The song's Spotify identifier, to ask Spotify for its cover picture, then a request for that picture. As with any web request, your IP address.</td>
-    <td>Spotify (open.spotify.com, and its image servers at scdn.co). Spotify's own policy applies. This is the same company that already knows what you played.</td>
+    <td>You connect your Spotify account in a build that offers Spotify Snapshot or sync</td>
+    <td>Spotify authorizes access to your top and recently played tracks. Requests to Spotify use the account access you granted. When recording and sync are enabled, Spotify recent plays may be fetched in the background and stored on this phone.</td>
+    <td>Spotify accounts and API services.</td>
   </tr>
 </table>
-<p>Nothing else is sent. The app has no developer server.</p>
-
-<h2>Opening other music apps</h2>
-<p>When you tap a song in "Recently played" that you heard in another music app, Stereo.exe opens that app on your phone and asks it to play the song. For that it hands the app the song's title and artist (or its identifier, for Spotify) on your device. Nothing is sent by Stereo.exe over the internet for this; the other app's own policy applies to what it does next. You choose which app opens in Settings → Other music apps → Play recent songs in.</p>
+<p>Web servers receive standard connection information such as your IP address. Online artwork lookups are off until you turn them on: the welcome screens ask, and you can change it any time in Settings → Privacy and storage. While they are on, the app may also fetch artwork in the background (shortly after it starts, then about twice a day, only on a network connection and not when the battery is low) so screens open with their pictures ready. Images are cached on this phone and may be checked for updates after 30 days. In Settings → Privacy and storage you can clear the cover cache and turn off “Use mobile data for covers” to use cached, local or generated artwork on metered connections. With lookups off, the app uses only local library covers and generated covers.</p>
 
 <h2>What is stored on your phone</h2>
-<p>Your playlists, liked songs, settings, chosen skins and player options; and your Time Capsule listening history (see above); artist photos you have looked up, with each photo's credit and licence and a record of lookups that found nothing (photos are kept up to 180 days and misses up to 30 days before being looked up again; Settings → History → Clear saved artist photos removes them); and caches that make the app faster (spine and cassette pictures, saved lyrics, skin thumbnails). All of it stays in the app's private storage. Clearing the app's data in Android settings, or uninstalling the app, removes it. Android's backup may copy the app's settings and playlists (not your listening history) to your Google account if you have device backup switched on; that is Android's feature, under your Google account's terms.</p>
+<p>Your playlists, liked songs, settings, chosen skins and player options; and caches that make the app faster (spine and cassette pictures, saved lyrics, skin thumbnails). All of it stays in the app's private storage. Clearing the app's data in Android settings, or uninstalling the app, removes it. Android's backup may copy the app's settings and playlists to your Google account if you have device backup switched on; that is Android's feature, under your Google account's terms.</p>
 
 <h2>Skins you import</h2>
 <p>If you import a skin file, it is opened and run on your phone only. Skins can contain small scripts; they run inside the app, without access to your files or the internet.</p>
 
 <h2>Sharing, selling and children</h2>
-<p>I do not sell, rent or share personal data, and I collect none. The app is not directed to children under 13 and knowingly collects nothing from anyone.</p>
+<p>The app has no analytics and the developer does not collect, sell or rent personal data. The app shares no archive or saved items automatically. If you choose to export or share, you choose the file location or receiving app. The privacy terms of the service you choose apply there. The app is not directed to children under 13.</p>
 
 <h2>Third-party code</h2>
-<p>The app includes open-source libraries (AndroidX, Media3, Rhino, Kotlin) and open-licensed fonts (Geist, Unbounded, Archivo and others). Their licences are listed inside the app under Settings → Open-source licences. None of them send data from the app.</p>
+<p>The app includes open-source libraries (AndroidX, Media3, Rhino, Kotlin) and open-licensed fonts (Geist, Unbounded and others). Their licences are listed inside the app under Settings → Open-source licences. None of them send data from the app.</p>
 
 <h2>Your choices</h2>
 <ul>
   <li>Turn off "Find lyrics online" in Settings, to stop all lyric requests.</li>
-  <li>Artist photos and cover lookups are part of the app and cannot be switched off. You can remove the photos already saved (Settings → History → Clear saved artist photos) and your listening history with its saved covers (Time Capsule → Manage data), or stop other apps being read by turning notification access off in Android settings.</li>
-  <li>Leave "Record listening history" off, or turn it off, to stop recording, and delete what was recorded from Time Capsule → Manage data.</li>
+  <li>Turn off "Look up covers and artist photos online" in Settings → Privacy and storage to stop all artwork requests, including background ones, and use local library covers and generated covers.</li>
+  <li>Open Settings → Privacy and storage → Your data to see counts by source, saved items and other archive data, and the approximate size of the archive database. Stop recording in Settings → Listening data, or export listening events as JSON Lines or CSV in Settings → Privacy and storage → Export history. Exports exclude private-session plays by default and contain no account identifiers, import reports, notes or saved items.</li>
+  <li>In Settings → Privacy and storage → Delete data you can delete a single source, all imported history, tracked history, notes and saved items, or the entire Time Capsule archive. Prior exports remain at the locations where you saved them.</li>
   <li>Revoke music, notification or overlay access in Android settings at any time. The app still opens; the parts that need it simply stay empty.</li>
   <li>Delete everything the app keeps by clearing its storage or uninstalling.</li>
 </ul>
